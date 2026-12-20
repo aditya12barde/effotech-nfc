@@ -1,8 +1,6 @@
 import { supabase } from '@/lib/supabase';
 import { Phone, MessageCircle, MapPin, Star, ExternalLink, Download } from 'lucide-react';
 
-
-
 export default async function ProfilePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const { data: profile } = await supabase
@@ -21,6 +19,8 @@ export default async function ProfilePage({ params }: { params: Promise<{ slug: 
       </div>
     );
   }
+
+  const whatsappUrl = 'https://' + 'wa.me/' + profile.whatsapp + '?text=Hello%20' + encodeURIComponent(profile.business_name);
 
   return (
     <div className="min-h-screen bg-slate-950 text-white flex justify-center p-4">
@@ -54,7 +54,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ slug: 
               <Phone className="w-4 h-4 text-emerald-400" /> Call Now
             </a>
             <a
-              href={`https://wa.me{profile.whatsapp}?text=Hello%20${encodeURIComponent(profile.business_name)}`}
+              href={whatsappUrl}
               target="_blank"
               className="p-3.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center gap-2 text-sm font-medium"
             >
@@ -93,7 +93,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ slug: 
                 target="_blank"
                 className="w-full p-3.5 bg-gradient-to-r from-purple-600/20 to-pink-600/20 border border-pink-500/30 rounded-xl flex items-center justify-center gap-2 text-pink-300 font-medium"
               >
-                <Instagram className="w-4 h-4" /> Follow on Instagram
+                <ExternalLink className="w-4 h-4" /> Follow on Instagram
               </a>
             )}
           </div>
